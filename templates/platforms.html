@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% load static core_tags %}
+
+{% block title %}{{ texts.common_nav_platforms|default:"Платформы" }} — {{ texts.common_brand|default:"ID-Защита" }}{% endblock %}
+
+{% block nav_platforms %}active{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/platforms.css' %}?v=6">
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href="{% url 'index' %}">{{ texts.common_nav_index|default:"Главная" }}</a>
+            <i class="bi bi-chevron-right"></i>
+            <span>{{ texts.common_nav_platforms|default:"Платформы" }}</span>
+        </nav>
+
+        <section class="head-panel mb-4 reveal">
+            <span class="head-eyebrow"><i class="bi bi-grid-1x2"></i> {{ texts.common_nav_platforms|default:"Платформы" }}</span>
+            <h1 class="head-title">{{ page.title }}</h1>
+            <p class="head-lead">{{ page.lead }}</p>
+            <div class="head-stats head-stats--3 mt-4">
+                <div class="info-tile">
+                    <span class="info-tile__icon"><i class="bi bi-grid-1x2"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ platforms|length }} {{ texts.about_platforms_word|default:"платформ" }}</strong>
+                        <small>{{ texts.platforms_tile1_sub|default:"соцсети, мессенджеры, медиа, код" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-green">
+                    <span class="info-tile__icon"><i class="bi bi-list-check"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ total_items }} {{ texts.common_items_word|default:"пунктов" }}</strong>
+                        <small>{{ texts.platforms_tile2_sub|default:"суммарно во всех чек-листах" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-amber">
+                    <span class="info-tile__icon"><i class="bi bi-clock"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ texts.common_minutes_15|default:"Около 15 минут" }}</strong>
+                        <small>{{ texts.platforms_tile3_sub|default:"на одну площадку по чек-листу" }}</small>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="total-panel mb-4 reveal" style="--d:.05s">
+            <div class="total-top">
+                <div>
+                    <h2>{{ texts.platforms_total_title|default:"Ваш прогресс по всем площадкам" }}</h2>
+                    <p id="totalHint">{{ texts.platforms_total_hint|default:"Отметки появятся здесь, как только вы начнёте проверку на странице платформы" }}</p>
+                </div>
+                <div class="total-num">
+                    <span id="totalDone">0</span>
+                    <small> / {{ total_items }} {{ texts.common_items_word|default:"пунктов" }} · <span id="totalPct">0</span>%</small>
+                </div>
+            </div>
+            <div class="total-bar" id="totalBar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ total_items }}" aria-valuenow="0" aria-label="Общий прогресс"><span></span></div>
+            <div class="total-legend" id="totalLegend"></div>
+            <div class="total-foot">
+                <small>{{ texts.platforms_total_foot|default:"Данные хранятся только в этом браузере и не передаются на сервер." }}</small>
+                <button class="btn btn-soft btn-sm" id="resetAll" disabled>
+                    <i class="bi bi-arrow-counterclockwise me-2"></i>{{ texts.platforms_reset_all|default:"Сбросить весь прогресс" }}
+                </button>
+            </div>
+        </section>
+
+        <section class="toolbar reveal" style="--d:.08s">
+            <div class="tool-row">
+                <div class="filters" id="filters">
+                    <button class="filter is-active" data-cat="all" aria-pressed="true">{{ texts.common_filter_all|default:"Все" }} <b>{{ platforms|length }}</b></button>
+                    <button class="filter" data-cat="social" aria-pressed="false">{{ texts.platforms_cat_social|default:"Соцсети" }} <b>{{ cat_counts.social }}</b></button>
+                    <button class="filter" data-cat="messenger" aria-pressed="false">{{ texts.platforms_cat_messenger|default:"Мессенджеры" }} <b>{{ cat_counts.messenger }}</b></button>
+                    <button class="filter" data-cat="media" aria-pressed="false">{{ texts.platforms_cat_media|default:"Медиа" }} <b>{{ cat_counts.media }}</b></button>
+                    <button class="filter" data-cat="dev" aria-pressed="false">{{ texts.platforms_cat_dev|default:"Разработка" }} <b>{{ cat_counts.dev }}</b></button>
+                </div>
+            </div>
+            <div class="tool-row mt-3">
+                <div class="tool-search">
+                    <i class="bi bi-search"></i>
+                    <input type="search" id="search" placeholder="{{ texts.platforms_search_placeholder|default:'Поиск: приватность, токены, сеансы…' }}" aria-label="Поиск по платформам">
+                </div>
+                <select class="tool-select" id="sort" aria-label="Сортировка">
+                    <option value="order">{{ texts.platforms_sort_order|default:"По порядку" }}</option>
+                    <option value="az">{{ texts.platforms_sort_az|default:"По алфавиту" }}</option>
+                    <option value="progress">{{ texts.platforms_sort_progress|default:"По прогрессу" }}</option>
+                    <option value="items">{{ texts.platforms_sort_items|default:"По числу пунктов" }}</option>
+                </select>
+                <div class="view-toggle" role="group" aria-label="Вид списка">
+                    <button id="viewGrid" class="is-active" aria-pressed="true" aria-label="{{ texts.platforms_view_grid|default:'Сеткой' }}" title="{{ texts.platforms_view_grid|default:'Сеткой' }}">
+                        <i class="bi bi-grid-3x3-gap-fill"></i>
+                    </button>
+                    <button id="viewList" aria-pressed="false" aria-label="{{ texts.platforms_view_list|default:'Списком' }}" title="{{ texts.platforms_view_list|default:'Списком' }}">
+                        <i class="bi bi-list-ul"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="tool-foot">
+                <span class="tool-count" id="count" aria-live="polite">{{ texts.common_count_label|default:"Показано" }} <b>{{ platforms|length }}</b> {{ texts.common_count_of|default:"из" }} <b>{{ platforms|length }}</b></span>
+                <button class="btn btn-soft btn-sm" id="resetFilters" disabled>
+                    <i class="bi bi-arrow-counterclockwise me-2"></i>{{ texts.common_reset_filters|default:"Сбросить фильтры" }}
+                </button>
+            </div>
+        </section>
+
+        <div class="pf-grid" id="grid">
+            {% for p in platforms %}
+                <article class="pf-card reveal"
+                         style="--c:{{ p.color }};--d:.{{ forloop.counter0 }}s"
+                         data-slug="{{ p.slug }}"
+                         data-cat="{{ p.category }}"
+                         data-items="{{ p.items_count }}"
+                         data-name="{{ p.name }}"
+                         data-order="{{ p.order }}"
+                         data-color="{{ p.color }}"
+                         data-logo="{% if p.logo %}{{ p.logo.url }}{% endif %}"
+                         data-keys="{{ p.name|lower }} {{ p.subtitle|lower }} {{ p.description|lower }}">
+                    <div class="pf-accent"></div>
+                    <span class="pf-done">{{ texts.platforms_done_badge|default:"Готово" }}</span>
+                    <div class="pf-main">
+                        <div class="pf-head">
+                            {% if p.logo %}
+                                <span class="pf-ico has-img"><img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy"></span>
+                            {% else %}
+                                <span class="pf-ico"><i class="bi {{ p.icon_class }}"></i></span>
+                            {% endif %}
+                            <div>
+                                <h3 class="pf-name">{{ p.name }}</h3>
+                                <span class="pf-sub">{{ p.subtitle }}</span>
+                            </div>
+                        </div>
+                        <p class="pf-desc">{{ p.description }}</p>
+                        <div class="pf-tags">
+                            <span class="pf-tag">{{ p.get_category_display }}</span>
+                            <span class="pf-tag">{{ p.items_count }} {{ texts.common_items_word|default:"пунктов" }}</span>
+                        </div>
+                    </div>
+                    <div class="pf-side">
+                        <div class="pf-ring">
+                            <svg viewBox="0 0 46 46" width="46" height="46">
+                                <circle class="trk" cx="23" cy="23" r="19"/>
+                                <circle class="val" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="119.4"/>
+                            </svg>
+                            <b>0%</b>
+                        </div>
+                        <div class="pf-meta">
+                            <b class="pf-state">{{ p.items_count }} {{ texts.common_items_word|default:"пунктов" }}</b>
+                            {{ texts.platforms_card_time|default:"≈ 15 минут" }}
+                        </div>
+                        <a class="btn btn-primary btn-sm pf-open" href="{{ p.get_absolute_url }}">
+                            {{ texts.platforms_open_btn|default:"Открыть" }}<i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="pf-empty is-on">
+                    <i class="bi bi-inbox"></i>
+                    <strong>{{ texts.platforms_empty_db_title|default:"Пока нет активных платформ" }}</strong>
+                    <span class="text-muted small">{{ texts.platforms_empty_db_sub|default:"Добавьте платформы через админ-панель." }}</span>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="pf-empty" id="empty">
+            <i class="bi bi-search"></i>
+            <strong>{{ texts.platforms_empty_search_title|default:"Ничего не найдено" }}</strong>
+            <span class="text-muted small">{{ texts.platforms_empty_search_sub|default:"Попробуйте другое слово — например, «токены», «сеансы» или «приватность»." }}</span>
+        </div>
+
+        <section class="mt-5 mb-4">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="cta-card reveal">
+                        <div class="cta-icon"><i class="bi bi-book"></i></div>
+                        <h3>{{ texts.platforms_cta1_title|default:"Не знаете, с чего начать" }}</h3>
+                        <p>{{ texts.platforms_cta1_text|default:"Инструкция объясняет, как читать рекомендации, отмечать пункты и возвращаться к незавершённой проверке." }}</p>
+                        <a href="{% url 'instruction' %}" class="btn btn-soft mt-auto align-self-start">
+                            {{ texts.platforms_cta1_btn|default:"Открыть инструкцию" }}<i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="cta-card reveal" style="--d:.06s">
+                        <div class="cta-icon green"><i class="bi bi-patch-question"></i></div>
+                        <h3>{{ texts.platforms_cta2_title|default:"Настройки проверены" }}</h3>
+                        <p>{{ texts.platforms_cta2_text|default:"Тестирование знаний из {count} вопросов по материалам ресурса. Результат и разбор — сразу под вопросами."|fill:questions_count }}</p>
+                        <a href="{% url 'test' %}" class="btn btn-success mt-auto align-self-start">
+                            {{ texts.platforms_cta2_btn|default:"Тестирование знаний" }}<i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/platforms.js' %}?v=4"></script>
+{% endblock %}

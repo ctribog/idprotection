@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ texts.common_nav_threats|default:"Угрозы" }} — {{ texts.common_brand|default:"ID-Защита" }}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/threats.css' %}?v=3">
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href="{% url 'index' %}">{{ texts.common_nav_index|default:"Главная" }}</a>
+            <i class="bi bi-chevron-right"></i>
+            <span>{{ texts.common_nav_threats|default:"Угрозы" }}</span>
+        </nav>
+
+        <section class="head-panel mb-4 reveal">
+            <span class="head-eyebrow"><i class="bi bi-exclamation-triangle"></i> {{ texts.common_nav_threats|default:"Угрозы" }}</span>
+            <h1 class="head-title">{{ page.title|default:"Как уводят аккаунты" }}</h1>
+            <p class="head-lead">{{ page.lead|default:"Методы деструктивного воздействия на учётные записи: признаки и контрмеры." }}</p>
+            <div class="head-stats head-stats--3 mt-4">
+                <div class="info-tile">
+                    <span class="info-tile__icon"><i class="bi bi-collection"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ threats_count }} {{ texts.threats_methods_word|default:"методов" }}</strong>
+                        <small>{{ texts.threats_tile1_sub|default:"от фишинга до физического доступа" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-amber">
+                    <span class="info-tile__icon"><i class="bi bi-exclamation-octagon"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ critical_count }} {{ texts.threats_critical_word|default:"критичных" }}</strong>
+                        <small>{{ texts.threats_tile2_sub|default:"встречаются чаще всего" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-green">
+                    <span class="info-tile__icon"><i class="bi bi-shield-check"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ texts.threats_tile3_title|default:"Контрмеры к каждому" }}</strong>
+                        <small>{{ texts.threats_tile3_sub|default:"что делать и как распознать" }}</small>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        {% if methods %}
+            <section class="toolbar reveal" style="--d:.05s">
+                <div class="tool-row">
+                    <div class="filters" id="filters">
+                        <button class="filter is-active" data-cat="all" aria-pressed="true">{{ texts.common_filter_all|default:"Все" }} <b>{{ threats_count }}</b></button>
+                        <button class="filter" data-cat="deception" aria-pressed="false">{{ texts.threats_cat_deception|default:"Обман" }} <b>{{ cat_counts.deception }}</b></button>
+                        <button class="filter" data-cat="technical" aria-pressed="false">{{ texts.threats_cat_technical|default:"Технические" }} <b>{{ cat_counts.technical }}</b></button>
+                        <button class="filter" data-cat="infra" aria-pressed="false">{{ texts.threats_cat_infra|default:"Инфраструктура" }} <b>{{ cat_counts.infra }}</b></button>
+                        <button class="filter" data-cat="physical" aria-pressed="false">{{ texts.threats_cat_physical|default:"Физический доступ" }} <b>{{ cat_counts.physical }}</b></button>
+                    </div>
+                </div>
+                <div class="tool-row mt-3">
+                    <div class="tool-search">
+                        <i class="bi bi-search"></i>
+                        <input type="search" id="search" placeholder="{{ texts.threats_search_placeholder|default:'Поиск: SIM, cookie, токены, код…' }}" aria-label="Поиск по угрозам">
+                    </div>
+                    <select class="tool-select" id="severity" aria-label="Критичность">
+                        <option value="all">{{ texts.threats_sev_all|default:"Все уровни" }}</option>
+                        <option value="3">{{ texts.threats_sev_3|default:"Критично" }}</option>
+                        <option value="2">{{ texts.threats_sev_2|default:"Высокая" }}</option>
+                        <option value="1">{{ texts.threats_sev_1|default:"Средняя" }}</option>
+                    </select>
+                </div>
+                <div class="tool-foot">
+                    <span class="tool-count" id="count" aria-live="polite">{{ texts.common_count_label|default:"Показано" }} <b>{{ threats_count }}</b> {{ texts.common_count_of|default:"из" }} <b>{{ threats_count }}</b></span>
+                    <button class="btn btn-soft btn-sm" id="resetFilters" disabled>
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>{{ texts.common_reset_filters|default:"Сбросить фильтры" }}
+                    </button>
+                </div>
+            </section>
+
+            <div class="th-list" id="thList">
+                {% for entry in methods %}
+                    <article class="th-card reveal"
+                             data-cat="{{ entry.m.category }}"
+                             data-sev="{{ entry.m.severity }}"
+                             data-keys="{{ entry.m.title|lower }} {{ entry.m.subtitle|lower }} {{ entry.m.keywords|lower }} {{ entry.m.description|lower }}">
+                        <div class="th-head">
+                            <span class="th-ico"><i class="bi {{ entry.icon }}"></i></span>
+                            <div class="th-titles">
+                                <h3 class="th-title">{{ entry.m.title }}</h3>
+                                {% if entry.m.subtitle %}<span class="th-sub">{{ entry.m.subtitle }}</span>{% endif %}
+                            </div>
+                            <span class="th-sev sev-{{ entry.m.severity }}">{{ entry.m.get_severity_display }}</span>
+                        </div>
+                        <p class="th-desc">{{ entry.m.description }}</p>
+                        <div class="th-cols">
+                            <div class="th-col">
+                                <h4><i class="bi bi-eye"></i> {{ texts.threats_signs_title|default:"Признаки" }}</h4>
+                                <ul class="th-signs">
+                                    {% for sign in entry.signs %}
+                                        <li>{{ sign }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="th-col">
+                                <h4><i class="bi bi-shield-check"></i> {{ texts.threats_fixes_title|default:"Контрмеры" }}</h4>
+                                <ul class="th-fixes">
+                                    {% for fix in entry.countermeasures %}
+                                        <li>{{ fix }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        {% if entry.m.platforms.all %}
+                            <div class="th-platforms">
+                                <span class="th-plabel">{{ texts.threats_platforms_label|default:"Актуально для:" }}</span>
+                                {% for p in entry.m.platforms.all %}
+                                    <a class="th-ptag" href="{{ p.get_absolute_url }}" style="--c:{{ p.color }}">
+                                        {% if p.logo %}<img class="th-ptag-logo" src="{{ p.logo.url }}" alt="{{ p.name }}">{% else %}<span class="th-ptag-dot"></span>{% endif %}{{ p.name }}
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+
+            <div class="pf-empty" id="empty">
+                <i class="bi bi-search"></i>
+                <strong>{{ texts.threats_empty_search_title|default:"Ничего не найдено" }}</strong>
+                <span class="text-muted small">{{ texts.threats_empty_search_sub|default:"Попробуйте другое слово или сбросьте фильтры." }}</span>
+            </div>
+
+            <section class="cta-card reveal mt-4 mb-4">
+                <div class="cta-icon green"><i class="bi bi-shield-lock"></i></div>
+                <h3>{{ texts.threats_cta_title|default:"Лучшая защита — профилактика" }}</h3>
+                <p>{{ texts.threats_cta_text|default:"Большинство методов из каталога закрываются базовыми настройками: уникальный пароль, второй фактор, проверка сеансов. Пройдите чек-листы своих площадок и проверьте знания тестом." }}</p>
+                <div class="d-flex gap-2 flex-wrap mt-auto">
+                    <a href="{% url 'platforms' %}" class="btn btn-success">{{ texts.threats_cta_btn1|default:"К чек-листам" }}<i class="bi bi-arrow-right ms-2"></i></a>
+                    <a href="{% url 'test' %}" class="btn btn-soft">{{ texts.threats_cta_btn2|default:"Пройти тест" }}</a>
+                </div>
+            </section>
+        {% else %}
+            <div class="pf-empty is-on">
+                <i class="bi bi-inbox"></i>
+                <strong>{{ texts.threats_empty_db_title|default:"Методы пока не добавлены" }}</strong>
+                <span class="text-muted small">{{ texts.threats_empty_db_sub|default:"Добавьте методы через админ-панель." }}</span>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/threats.js' %}?v=3"></script>
+{% endblock %}

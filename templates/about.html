@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ texts.common_nav_about|default:"О проекте" }} — {{ texts.common_brand|default:"ID-Защита" }}{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href="{% url 'index' %}">{{ texts.common_nav_index|default:"Главная" }}</a>
+            <i class="bi bi-chevron-right"></i>
+            <span>{{ texts.common_nav_about|default:"О проекте" }}</span>
+        </nav>
+
+        <section class="head-panel mb-4 reveal">
+            <span class="head-eyebrow"><i class="bi bi-info-circle"></i> {{ texts.common_nav_about|default:"О проекте" }}</span>
+            <h1 class="head-title">{{ page.title|default:"О проекте" }}</h1>
+            <p class="head-lead">{{ page.lead|default:"Практические рекомендации по защите аккаунтов в социальных сетях." }}</p>
+        </section>
+
+        <section class="mb-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="cta-card h-100 reveal">
+                        <div class="cta-icon"><i class="bi bi-bullseye"></i></div>
+                        <h3>{{ texts.about_goal_title|default:"Цель" }}</h3>
+                        <p>{{ texts.about_goal_text1|default:"Собрать в одном месте практические рекомендации по защите аккаунтов в социальных сетях: чек-листы настроек, разбор реальных методов атак и проверку знаний." }}</p>
+                        <p class="mb-0">{{ texts.about_goal_text2|default:"Здесь можно последовательно проверить безопасность своих аккаунтов и сразу применить рекомендации на практике." }}</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="cta-card h-100 reveal" style="--d:.06s">
+                        <div class="cta-icon green"><i class="bi bi-people"></i></div>
+                        <h3>{{ texts.about_audience_title|default:"Для кого" }}</h3>
+                        <p>{{ texts.about_audience_text1|default:"Для всех, кто пользуется социальными сетями и хочет защитить свои аккаунты, но не знает, с каких настроек начать и чем грозит их отсутствие." }}</p>
+                        <p class="mb-0">{{ texts.about_audience_text2|default:"Материалы не требуют технической подготовки: каждый пункт чек-листа объясняет, что сделать, где это находится и зачем оно нужно." }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-4">
+            <div class="section-head reveal">
+                <h2><i class="bi bi-box-seam section-icon"></i>{{ texts.about_inside_title|default:"Что внутри ресурса" }}</h2>
+            </div>
+            <div class="head-stats head-stats--3 reveal" style="--d:.05s">
+                <div class="info-tile">
+                    <span class="info-tile__icon"><i class="bi bi-grid-1x2"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ platforms_count }} {{ texts.about_platforms_word|default:"платформ" }}</strong>
+                        <small>{{ texts.about_inside_platforms_sub|default:"ВКонтакте, Telegram, YouTube, Дзен, GitHub, TikTok" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-green">
+                    <span class="info-tile__icon"><i class="bi bi-list-check"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ checklist_count }} {{ texts.about_items_word|default:"пунктов чек-листов" }}</strong>
+                        <small>{{ texts.about_inside_items_sub|default:"с путями к настройкам и пояснениями" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-amber">
+                    <span class="info-tile__icon"><i class="bi bi-patch-question"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ questions_count }} {{ texts.about_questions_word|default:"вопросов теста" }}</strong>
+                        <small>{{ texts.about_inside_questions_sub|default:"6 тем, разбор после каждого ответа" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile">
+                    <span class="info-tile__icon"><i class="bi bi-exclamation-triangle"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ threats_count }} {{ texts.about_threats_word|default:"методов угроз" }}</strong>
+                        <small>{{ texts.about_inside_threats_sub|default:"признаки и контрмеры к каждому" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-green">
+                    <span class="info-tile__icon"><i class="bi bi-diagram-3"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ texts.about_inside_infographic_title|default:"Инфографика" }}</strong>
+                        <small>{{ texts.about_inside_infographic_sub|default:"четыре стадии угона аккаунта на главной" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-amber">
+                    <span class="info-tile__icon"><i class="bi bi-book"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ texts.about_inside_instruction_title|default:"Инструкция" }}</strong>
+                        <small>{{ texts.about_inside_instruction_sub|default:"как пользоваться ресурсом и частые вопросы" }}</small>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-card reveal mb-4">
+            <div class="cta-icon"><i class="bi bi-mortarboard"></i></div>
+            <h3>{{ texts.about_disclaimer_title|default:"Просветительский характер" }}</h3>
+            <p>{{ texts.about_disclaimer_text|default:"Материалы ресурса описывают признаки атак и меры защиты, чтобы помочь распознать угрозу. Ресурс не содержит инструкций по причинению вреда и не призывает к каким-либо действиям против чужих аккаунтов." }}</p>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+                <a href="{% url 'instruction' %}" class="btn btn-primary">{{ texts.about_disclaimer_btn1|default:"Как пользоваться ресурсом" }}<i class="bi bi-arrow-right ms-2"></i></a>
+                <a href="{% url 'platforms' %}" class="btn btn-soft">{{ texts.about_disclaimer_btn2|default:"Начать проверку" }}</a>
+            </div>
+        </section>
+    </div>
+{% endblock %}

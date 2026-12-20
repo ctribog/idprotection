@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ platform.name }} — {{ texts.common_brand|default:"ID-Защита" }}{% endblock %}
+
+{% block nav_platforms %}active{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/platform_detail.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href="{% url 'index' %}">{{ texts.common_nav_index|default:"Главная" }}</a>
+            <i class="bi bi-chevron-right"></i>
+            <a href="{% url 'platforms' %}">{{ texts.common_nav_platforms|default:"Платформы" }}</a>
+            <i class="bi bi-chevron-right"></i>
+            <span>{{ platform.name }}</span>
+        </nav>
+
+        <section class="head-panel mb-4 reveal" style="border-top-color:{{ platform.color }}">
+            <span class="head-eyebrow">{% if platform.logo %}<img class="eyebrow-logo" src="{{ platform.logo.url }}" alt="{{ platform.name }}">{% else %}<i class="bi {{ platform.icon_class }}"></i>{% endif %} {{ platform.get_category_display }}</span>
+            <h1 class="head-title">{{ platform.name }}{% if platform.subtitle %} <span class="head-sub">{{ platform.subtitle }}</span>{% endif %}</h1>
+            <p class="head-lead">{{ platform.description }}</p>
+            <div class="head-stats head-stats--3 mt-4">
+                <div class="info-tile">
+                    <span class="info-tile__icon"><i class="bi bi-list-check"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ items_count }} {{ texts.common_items_word|default:"пунктов" }}</strong>
+                        <small>{{ texts.detail_tile1_sub|default:"в чек-листе безопасности" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-green">
+                    <span class="info-tile__icon"><i class="bi bi-clock"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ texts.common_minutes_15|default:"Около 15 минут" }}</strong>
+                        <small>{{ texts.detail_tile2_sub|default:"на проверку по списку" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-amber">
+                    <span class="info-tile__icon"><i class="bi bi-device-hdd"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ texts.detail_tile3_title|default:"Отметки в браузере" }}</strong>
+                        <small>{{ texts.detail_tile3_sub|default:"прогресс сохраняется автоматически" }}</small>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        {% if checklist %}
+            <section class="total-panel mb-4 reveal" style="--d:.05s">
+                <div class="total-top">
+                    <div>
+                        <h2>{{ texts.detail_total_title|default:"Прогресс чек-листа" }}</h2>
+                        <p id="clHint">{{ texts.js_detail_hint_empty|default:"Открывайте настройки площадки и отмечайте выполненные пункты." }}</p>
+                    </div>
+                    <div class="total-num">
+                        <span id="clDone">0</span>
+                        <small> / {{ items_count }} · <span id="clPct">0</span>%</small>
+                    </div>
+                </div>
+                <div class="total-bar" id="clBar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ items_count }}" aria-valuenow="0" aria-label="Прогресс чек-листа"><span></span></div>
+                <div class="total-foot">
+                    <small>{{ texts.detail_total_foot|default:"Отметки хранятся только в этом браузере и не передаются на сервер." }}</small>
+                    <button class="btn btn-soft btn-sm" id="clReset" disabled>
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>{{ texts.detail_reset|default:"Сбросить чек-лист" }}
+                    </button>
+                </div>
+            </section>
+
+            <div class="cl-list" id="clList" data-slug="{{ platform.slug }}" data-name="{{ platform.name }}">
+                {% for entry in checklist %}
+                    <article class="cl-item reveal" data-order="{{ entry.item.order }}" style="--d:.{{ forloop.counter0 }}s">
+                        <label class="cl-check">
+                            <input type="checkbox" class="cl-input" data-key="{{ platform.slug }}-{{ entry.item.order }}" aria-label="Отметить пункт: {{ entry.item.title }}">
+                            <span class="cl-box"><i class="bi bi-check-lg"></i></span>
+                        </label>
+                        <div class="cl-body">
+                            <div class="cl-head">
+                                <span class="cl-num">{{ entry.item.order|stringformat:"02d" }}</span>
+                                <h3 class="cl-title">{{ entry.item.title }}</h3>
+                            </div>
+                            <p class="cl-desc">{{ entry.item.description }}</p>
+                            {% if entry.item.setting_path %}
+                                <div class="cl-path"><i class="bi bi-signpost-2"></i><span>{{ entry.item.setting_path }}</span></div>
+                            {% endif %}
+                            {% if entry.steps %}
+                                <ol class="cl-steps">
+                                    {% for step in entry.steps %}
+                                        <li>{{ step }}</li>
+                                    {% endfor %}
+                                </ol>
+                            {% endif %}
+                            {% if entry.item.screenshot %}
+                                <figure class="cl-shot">
+                                    <img src="{{ entry.item.screenshot.url }}" alt="{{ entry.item.screenshot_caption|default:entry.item.title }}" loading="lazy">
+                                    {% if entry.item.screenshot_caption %}
+                                        <figcaption>{{ entry.item.screenshot_caption }}</figcaption>
+                                    {% endif %}
+                                </figure>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <div class="cl-nav mt-4 mb-4">
+                <a href="{% url 'platforms' %}" class="btn btn-soft">
+                    <i class="bi bi-arrow-left me-2"></i>{{ texts.detail_nav_all|default:"Все платформы" }}
+                </a>
+                {% if next_platform %}
+                    <a href="{{ next_platform.get_absolute_url }}" class="btn btn-primary">
+                        {{ texts.detail_nav_next|default:"Следующая:" }} {{ next_platform.name }}<i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="pf-empty is-on">
+                <i class="bi bi-inbox"></i>
+                <strong>{{ texts.detail_empty_title|default:"Чек-лист пока пуст" }}</strong>
+                <span class="text-muted small">{{ texts.detail_empty_sub|default:"Добавьте пункты через админ-панель." }}</span>
+            </div>
+            <div class="cl-nav mt-4 mb-4">
+                <a href="{% url 'platforms' %}" class="btn btn-soft">
+                    <i class="bi bi-arrow-left me-2"></i>{{ texts.detail_nav_all|default:"Все платформы" }}
+                </a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/platform_detail.js' %}?v=2"></script>
+{% endblock %}

@@ -1,0 +1,27 @@
+# Виртуальное окружение
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# База данных (восстанавливается командами migrate + seed_data + seed_texts)
+db.sqlite3
+
+# Загрузки пользователей (скриншоты, логотипы) хранятся в репозитории намеренно
+# media/ — не игнорируется
+
+# Собранные статические файлы (для production)
+staticfiles/
+
+# Секреты окружения
+.env
+.env.*
+
+# IDE и ОС
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

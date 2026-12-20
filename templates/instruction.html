@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ texts.common_nav_instruction|default:"Инструкция" }} — {{ texts.common_brand|default:"ID-Защита" }}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/instruction.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href="{% url 'index' %}">{{ texts.common_nav_index|default:"Главная" }}</a>
+            <i class="bi bi-chevron-right"></i>
+            <span>{{ texts.common_nav_instruction|default:"Инструкция" }}</span>
+        </nav>
+
+        <section class="head-panel mb-4 reveal">
+            <span class="head-eyebrow"><i class="bi bi-book"></i> {{ texts.common_nav_instruction|default:"Инструкция" }}</span>
+            <h1 class="head-title">{{ page.title|default:"Инструкция по использованию ресурса" }}</h1>
+            <p class="head-lead">{{ page.lead|default:"Как пользоваться рекомендациями, чек-листами и тестом." }}</p>
+        </section>
+
+        <section class="mb-4">
+            <div class="section-head reveal">
+                <h2><i class="bi bi-list-ol section-icon"></i>{{ texts.instruction_steps_title|default:"Пять шагов работы с ресурсом" }}</h2>
+            </div>
+            <div class="ins-steps">
+                <div class="ins-step reveal">
+                    <span class="ins-num">1</span>
+                    <div class="ins-body">
+                        <h3>{{ texts.instruction_step1_title|default:"Выберите платформу" }}</h3>
+                        <p>{{ texts.instruction_step1_text|default:"В разделе «Платформы» собраны чек-листы для шести площадок: ВКонтакте, Telegram, YouTube, Дзен, GitHub и TikTok. Фильтры по категориям, поиск и сортировка помогут найти нужную. Начните с той, которой пользуетесь чаще всего." }}</p>
+                        <a href="{% url 'platforms' %}" class="btn btn-soft btn-sm">{{ texts.instruction_step1_btn|default:"Открыть платформы" }}<i class="bi bi-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="ins-step reveal" style="--d:.05s">
+                    <span class="ins-num">2</span>
+                    <div class="ins-body">
+                        <h3>{{ texts.instruction_step2_title|default:"Пройдите чек-лист" }}</h3>
+                        <p>{{ texts.instruction_step2_text|default:"Каждый пункт — конкретная настройка: что сделать, зачем это нужно и где она находится в меню площадки (строка «Путь»). Откройте настройки самой площадки в соседней вкладке, выполните действие и отметьте пункт галочкой. Если есть шаги и скриншот — следуйте им." }}</p>
+                    </div>
+                </div>
+                <div class="ins-step reveal" style="--d:.1s">
+                    <span class="ins-num">3</span>
+                    <div class="ins-body">
+                        <h3>{{ texts.instruction_step3_title|default:"Следите за прогрессом" }}</h3>
+                        <p>{{ texts.instruction_step3_text|default:"Отметки сохраняются автоматически. На странице платформы виден прогресс текущего чек-листа, а в разделе «Платформы» — процент по каждой площадке и общий итог. Площадка с полностью пройденным чек-листом получает бейдж «Готово»." }}</p>
+                    </div>
+                </div>
+                <div class="ins-step reveal" style="--d:.15s">
+                    <span class="ins-num">4</span>
+                    <div class="ins-body">
+                        <h3>{{ texts.instruction_step4_title|default:"Проверьте знания" }}</h3>
+                        <p>{{ texts.instruction_step4_text|default:"Тест из 15 вопросов охватывает шесть тем: пароли, второй фактор, фишинг, сеансы, восстановление и приватность. После каждого ответа появляется пояснение, а в конце — результат с разбором по темам и рекомендацией, что подтянуть." }}</p>
+                        <a href="{% url 'test' %}" class="btn btn-soft btn-sm">{{ texts.instruction_step4_btn|default:"Пройти тест" }}<i class="bi bi-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="ins-step reveal" style="--d:.2s">
+                    <span class="ins-num">5</span>
+                    <div class="ins-body">
+                        <h3>{{ texts.instruction_step5_title|default:"Возвращайтесь в любой момент" }}</h3>
+                        <p>{{ texts.instruction_step5_text|default:"Прогресс не теряется между визитами: можно прерваться и продолжить с того же места. Кнопки сброса позволят начать чек-лист или тест заново — например, через полгода, чтобы перепроверить настройки после обновлений площадок." }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-4">
+            <div class="section-head reveal">
+                <h2><i class="bi bi-question-circle section-icon"></i>{{ texts.instruction_faq_title|default:"Частые вопросы" }}</h2>
+            </div>
+            <div class="ins-faq reveal" style="--d:.05s">
+                <details class="ins-q">
+                    <summary>{{ texts.instruction_faq1_q|default:"Где хранятся мои отметки и результат теста?" }}<i class="bi bi-chevron-down"></i></summary>
+                    <div class="ins-a">{{ texts.instruction_faq1_a|default:"Только в вашем браузере (localStorage). Регистрация не нужна, на сервер ничего не передаётся. Очистка данных браузера удалит и прогресс." }}</div>
+                </details>
+                <details class="ins-q">
+                    <summary>{{ texts.instruction_faq2_q|default:"Что будет, если открыть ресурс в другом браузере или на другом устройстве?" }}<i class="bi bi-chevron-down"></i></summary>
+                    <div class="ins-a">{{ texts.instruction_faq2_a|default:"Отметки не перенесутся — они привязаны к конкретному браузеру. Это осознанное решение: ресурс не собирает и не синхронизирует пользовательские данные." }}</div>
+                </details>
+                <details class="ins-q">
+                    <summary>{{ texts.instruction_faq3_q|default:"Как сбросить прогресс?" }}<i class="bi bi-chevron-down"></i></summary>
+                    <div class="ins-a">{{ texts.instruction_faq3_a|default:"На странице платформы — кнопка «Сбросить чек-лист» (только эта площадка). В разделе «Платформы» — «Сбросить весь прогресс» (все площадки сразу). В тесте — «Начать заново» или «Пройти заново» под результатом." }}</div>
+                </details>
+                <details class="ins-q">
+                    <summary>{{ texts.instruction_faq4_q|default:"Что делать, если настройки площадки изменились и путь не совпадает?" }}<i class="bi bi-chevron-down"></i></summary>
+                    <div class="ins-a">{{ texts.instruction_faq4_a|default:"Интерфейсы соцсетей обновляются. Ищите похожий раздел в настройках безопасности или приватности — смысл пункта важнее точного пути. Если нашли расхождение, ориентируйтесь на актуальное меню площадки." }}</div>
+                </details>
+                <details class="ins-q">
+                    <summary>{{ texts.instruction_faq5_q|default:"В каком порядке проходить платформы?" }}<i class="bi bi-chevron-down"></i></summary>
+                    <div class="ins-a">{{ texts.instruction_faq5_a|default:"В любом. Практичнее начать с площадки, которой пользуетесь больше всего. Но сначала защитите почту восстановления: отдельный пароль и двухфакторная аутентификация — через неё сбрасывают пароли от всех остальных аккаунтов." }}</div>
+                </details>
+                <details class="ins-q">
+                    <summary>{{ texts.instruction_faq6_q|default:"Материалы ресурса — это руководство по взлому?" }}<i class="bi bi-chevron-down"></i></summary>
+                    <div class="ins-a">{{ texts.instruction_faq6_a|default:"Нет. Раздел «Угрозы» описывает методы деструктивного воздействия в просветительских целях: признаки атак и контрмеры, чтобы вы могли распознать угрозу и защититься. Ресурс не содержит инструкций по причинению вреда." }}</div>
+                </details>
+            </div>
+        </section>
+
+        <section class="cta-card reveal mb-4">
+            <div class="cta-icon"><i class="bi bi-rocket-takeoff"></i></div>
+            <h3>{{ texts.instruction_cta_title|default:"Готовы начать?" }}</h3>
+            <p>{{ texts.instruction_cta_text|default:"Выберите первую платформу и пройдите её чек-лист — это займёт около 15 минут." }}</p>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+                <a href="{% url 'platforms' %}" class="btn btn-primary">{{ texts.instruction_cta_btn1|default:"Выбрать платформу" }}<i class="bi bi-arrow-right ms-2"></i></a>
+                <a href="{% url 'threats' %}" class="btn btn-soft">{{ texts.instruction_cta_btn2|default:"Изучить угрозы" }}</a>
+            </div>
+        </section>
+    </div>
+{% endblock %}

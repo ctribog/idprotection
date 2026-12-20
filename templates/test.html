@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ texts.test_page_name|default:"Тестирование знаний" }} — {{ texts.common_brand|default:"ID-Защита" }}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/test.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href="{% url 'index' %}">{{ texts.common_nav_index|default:"Главная" }}</a>
+            <i class="bi bi-chevron-right"></i>
+            <span>{{ texts.test_page_name|default:"Тестирование знаний" }}</span>
+        </nav>
+
+        <section class="head-panel mb-4 reveal">
+            <span class="head-eyebrow"><i class="bi bi-patch-question"></i> {{ texts.common_nav_test|default:"Тест" }}</span>
+            <h1 class="head-title">{{ page.title|default:"Тестирование знаний" }}</h1>
+            <p class="head-lead">{{ page.lead|default:"Проверьте базовые знания по защите аккаунтов. Результат и разбор — сразу после прохождения." }}</p>
+            <div class="head-stats mt-4">
+                <div class="info-tile">
+                    <span class="info-tile__icon"><i class="bi bi-patch-question"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ questions_count }} {{ texts.common_questions_word|default:"вопросов" }}</strong>
+                        <small>{{ texts.test_tile1_sub|default:"по материалам ресурса" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-green">
+                    <span class="info-tile__icon"><i class="bi bi-tags"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ texts.test_tile2_title|default:"6 тем" }}</strong>
+                        <small>{{ texts.test_tile2_sub|default:"пароли, 2FA, фишинг, сеансы, восстановление, приватность" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile t-amber">
+                    <span class="info-tile__icon"><i class="bi bi-clock"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ texts.test_tile3_title|default:"Около 10 минут" }}</strong>
+                        <small>{{ texts.test_tile3_sub|default:"на всё прохождение" }}</small>
+                    </span>
+                </div>
+                <div class="info-tile">
+                    <span class="info-tile__icon"><i class="bi bi-device-hdd"></i></span>
+                    <span class="info-tile__text">
+                        <strong>{{ texts.test_tile4_title|default:"Результат в браузере" }}</strong>
+                        <small>{{ texts.test_tile4_sub|default:"без регистрации и отправки на сервер" }}</small>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        {% if questions %}
+            <section class="total-panel mb-4 reveal" style="--d:.05s">
+                <div class="total-top">
+                    <div>
+                        <h2>{{ texts.test_total_title|default:"Ваш прогресс" }}</h2>
+                        <p id="testHint">{{ texts.js_test_hint_initial|default:"Выберите один вариант ответа в каждом вопросе — пояснение появится сразу." }}</p>
+                    </div>
+                    <div class="total-num">
+                        <span id="answeredCount">0</span>
+                        <small> / {{ questions_count }} · <span id="testPct">0</span>%</small>
+                    </div>
+                </div>
+                <div class="total-bar" id="testBar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ questions_count }}" aria-valuenow="0" aria-label="Прогресс теста"><span></span></div>
+                <div class="total-foot">
+                    <small>{{ texts.test_total_foot|default:"Ответы сохраняются только в этом браузере." }}</small>
+                    <button class="btn btn-soft btn-sm" id="testReset" disabled>
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>{{ texts.test_reset|default:"Начать заново" }}
+                    </button>
+                </div>
+            </section>
+
+            <div class="q-list" id="qList">
+                {% for q in questions %}
+                    <article class="q-card reveal"
+                             data-order="{{ q.order }}"
+                             data-correct="{{ q.correct_answer }}"
+                             data-cat="{{ q.category }}"
+                             data-cat-name="{{ q.get_category_display }}">
+                        <div class="q-head">
+                            <span class="q-num">{{ q.order|stringformat:"02d" }}</span>
+                            <span class="q-cat">{{ q.get_category_display }}</span>
+                            <span class="q-status" aria-live="polite"></span>
+                        </div>
+                        <h3 class="q-text">{{ q.question_text }}</h3>
+                        <div class="q-options" role="group" aria-label="Варианты ответа">
+                            <button type="button" class="q-option" data-idx="0">
+                                <span class="q-letter">A</span>
+                                <span class="q-option-text">{{ q.option_a }}</span>
+                                <i class="bi q-mark" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="q-option" data-idx="1">
+                                <span class="q-letter">B</span>
+                                <span class="q-option-text">{{ q.option_b }}</span>
+                                <i class="bi q-mark" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="q-option" data-idx="2">
+                                <span class="q-letter">C</span>
+                                <span class="q-option-text">{{ q.option_c }}</span>
+                                <i class="bi q-mark" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="q-option" data-idx="3">
+                                <span class="q-letter">D</span>
+                                <span class="q-option-text">{{ q.option_d }}</span>
+                                <i class="bi q-mark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="q-explain">
+                            <i class="bi bi-info-circle-fill"></i>
+                            <div><strong>{{ texts.test_explain_label|default:"Пояснение." }}</strong> {{ q.explanation }}</div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <section class="result-panel mt-4" id="result" hidden>
+                <div class="result-top">
+                    <span class="result-icon"><i class="bi bi-award"></i></span>
+                    <div>
+                        <h2>{{ texts.test_result_title|default:"Результат теста" }}</h2>
+                        <p class="result-verdict" id="resultVerdict"></p>
+                    </div>
+                    <div class="result-score">
+                        <span id="resultScore">0</span>
+                        <small> / {{ questions_count }} · <span id="resultPct">0</span>%</small>
+                    </div>
+                </div>
+                <div class="result-cats" id="resultCats"></div>
+                <div class="result-actions">
+                    <button class="btn btn-primary" id="retryBtn">
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>{{ texts.test_retry|default:"Пройти заново" }}
+                    </button>
+                    <a class="btn btn-soft" href="{% url 'platforms' %}">
+                        <i class="bi bi-list-check me-2"></i>{{ texts.test_to_platforms|default:"Перейти к чек-листам" }}
+                    </a>
+                </div>
+                <p class="text-muted small mb-0 mt-3">{{ texts.test_result_foot|default:"Результат хранится только в вашем браузере и не передаётся на сервер." }}</p>
+            </section>
+        {% else %}
+            <div class="pf-empty is-on">
+                <i class="bi bi-inbox"></i>
+                <strong>{{ texts.test_empty_title|default:"Вопросы пока не добавлены" }}</strong>
+                <span class="text-muted small">{{ texts.test_empty_sub|default:"Добавьте вопросы через админ-панель." }}</span>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/test.js' %}?v=2"></script>
+{% endblock %}

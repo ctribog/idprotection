@@ -1,0 +1,227 @@
+/* ============================================
+   ID-Защита — Страница угроз (threats.css)
+   Карточки методов: критичность, признаки,
+   контрмеры, привязка к платформам.
+   Общие компоненты (toolbar и др.) — в common.css.
+   ============================================ */
+
+/* ---------- List ---------- */
+.th-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.th-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.th-card:hover {
+  border-color: var(--line-2);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ---------- Head ---------- */
+.th-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.th-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-line);
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.th-titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.th-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.th-sub {
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.th-sev {
+  font-size: .72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.th-sev.sev-3 {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-line);
+  color: var(--danger-dark);
+}
+
+.th-sev.sev-2 {
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-line);
+  color: var(--warn-dark);
+}
+
+.th-sev.sev-1 {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* ---------- Description ---------- */
+.th-desc {
+  font-size: .9rem;
+  color: var(--text);
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+/* ---------- Signs / countermeasures ---------- */
+.th-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.th-col {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.th-col h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .85rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.th-col h4 i {
+  font-size: .95rem;
+}
+
+.th-col:first-child h4 {
+  color: var(--warn-dark);
+}
+
+.th-col:last-child h4 {
+  color: var(--success-dark);
+}
+
+.th-signs,
+.th-fixes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.th-signs li,
+.th-fixes li {
+  margin-bottom: 6px;
+}
+
+.th-signs li:last-child,
+.th-fixes li:last-child {
+  margin-bottom: 0;
+}
+
+.th-signs li::marker {
+  color: var(--warn);
+}
+
+.th-fixes li::marker {
+  color: var(--success);
+}
+
+/* ---------- Platforms ---------- */
+.th-platforms {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.th-plabel {
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.th-ptag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--c, var(--primary));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  transition: all .18s ease;
+}
+
+.th-ptag:hover {
+  border-color: var(--c, var(--primary));
+  background: var(--surface-2);
+  color: var(--c, var(--primary));
+}
+
+.th-ptag-logo {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.th-ptag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c, var(--primary));
+  flex-shrink: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .th-card {
+    padding: 18px;
+  }
+  .th-cols {
+    grid-template-columns: 1fr;
+  }
+  .th-head {
+    flex-wrap: wrap;
+  }
+  .th-sev {
+    order: 3;
+  }
+}

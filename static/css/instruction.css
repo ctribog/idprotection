@@ -1,0 +1,139 @@
+/* ============================================
+   ID-Защита — Страница инструкции (instruction.css)
+   Шаги работы с ресурсом и FAQ-аккордеон.
+   Общие компоненты — в common.css.
+   ============================================ */
+
+/* ---------- Steps ---------- */
+.ins-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ins-step {
+  display: flex;
+  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.ins-step:hover {
+  border-color: var(--primary-line);
+  box-shadow: var(--shadow-hover);
+}
+
+.ins-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ins-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ins-body h3 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.ins-body p {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.ins-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- FAQ ---------- */
+.ins-faq {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.ins-q {
+  border-bottom: 1px solid var(--line);
+}
+
+.ins-q:last-child {
+  border-bottom: 0;
+}
+
+.ins-q summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--head);
+  cursor: pointer;
+  list-style: none;
+  transition: background .18s ease;
+}
+
+.ins-q summary::-webkit-details-marker {
+  display: none;
+}
+
+.ins-q summary:hover {
+  background: var(--surface-2);
+}
+
+.ins-q summary i {
+  color: var(--muted);
+  font-size: .8rem;
+  flex-shrink: 0;
+  transition: transform .2s ease;
+}
+
+.ins-q[open] summary i {
+  transform: rotate(180deg);
+}
+
+.ins-q[open] summary {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.ins-a {
+  padding: 4px 20px 18px;
+  font-size: .88rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .ins-step {
+    padding: 18px;
+    gap: 14px;
+  }
+  .ins-num {
+    width: 34px;
+    height: 34px;
+    font-size: .95rem;
+  }
+}

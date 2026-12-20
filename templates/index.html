@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static core_tags %}
+
+{% block title %}{{ texts.common_brand|default:"ID-Защита" }} — {{ texts.index_hero_slogan|default:"Защитите свои цифровые границы" }}{% endblock %}
+
+{% block nav_index %}active{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/index.css' %}?v=5">
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+<!-- ================= 1. НАЗВАНИЕ И СЛОГАН ================= -->
+        <section id="top" class="hero-panel mb-4 reveal">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="hero-eyebrow"><i class="bi bi-shield-check"></i> {{ texts.index_hero_eyebrow|default:"Веб-ресурс о безопасности аккаунтов" }}</span>
+                    <h1 class="hero-title">{{ texts.index_hero_title|default:"Практические рекомендации по обеспечению безопасности учётных записей в социальных сетях" }}</h1>
+                    <p class="hero-slogan">{{ texts.index_hero_slogan|default:"Защитите свои цифровые границы" }}</p>
+                    <p class="hero-lead">{{ texts.index_hero_lead|default:"Практические рекомендации, интерактивные чек-листы и тесты для безопасности ваших аккаунтов в социальных сетях." }}</p>
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a href="{% url 'platforms' %}" class="btn btn-primary"><i class="bi bi-grid-1x2 me-2"></i>{{ texts.index_hero_btn_platforms|default:"Выбрать платформу" }}</a>
+                        <a href="{% url 'instruction' %}" class="btn btn-soft"><i class="bi bi-book me-2"></i>{{ texts.index_hero_btn_instruction|default:"Как пользоваться ресурсом" }}</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column justify-content-center p-4">
+                            <div class="stat-row">
+                                <span class="stat-value">{{ platforms_count }}</span>
+                                <span class="stat-label">{{ texts.index_stat_platforms_label|default:"платформ в разборе с чек-листами настроек" }}</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-value">{{ questions_count }}</span>
+                                <span class="stat-label">{{ texts.index_stat_questions_label|default:"вопросов в тесте с результатом сразу" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ================= 2. БЕГУЩАЯ СТРОКА ================= -->
+        {% if recommendations %}
+            <section class="ticker-strip mb-5 reveal" id="tickerStrip" style="--d:.06s" aria-label="Рекомендации по безопасности">
+                <span class="ticker-label"><i class="bi bi-lightbulb-fill"></i> {{ texts.index_ticker_label|default:"Рекомендации" }}</span>
+                <div class="ticker-viewport">
+                    <div class="ticker-track" id="tickerTrack">
+                        <div class="ticker-group">
+                            {% for rec in recommendations %}
+                                <span class="ticker-item"><i class="bi {{ rec.icon_class }}"></i> {{ rec.text }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
+<!-- ================= 3. ИНФОГРАФИКА ================= -->
+        {% if infographic_stages %}
+            <section id="infographic" class="mb-5">
+                <div class="section-head reveal">
+                    <h2><i class="bi bi-diagram-3 section-icon"></i>{{ texts.index_infographic_title|default:"Как уводят аккаунт" }}</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="card h-100 reveal" style="--d:.05s">
+                            <div class="card-body p-4">
+                                <h3 class="block-title"><i class="bi bi-list-ol section-icon"></i>{{ texts.index_infographic_block_title|default:"Четыре стадии и что делать на каждой" }}</h3>
+                                <div class="step-chain">
+                                    {% for stage in infographic_stages %}
+                                        <div class="step-item">
+                                            <span class="step-num">{{ stage.order }}</span>
+                                            <h4 class="step-title">{{ stage.title }}</h4>
+                                            <p class="step-text">{{ stage.description }}</p>
+                                            <p class="step-fix"><i class="bi bi-check-circle-fill"></i> {{ stage.countermeasure }}</p>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                                <p class="text-muted small mt-4 mb-0">{{ texts.index_infographic_note|default:"Материал носит просветительский характер: описаны признаки атак и меры защиты." }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card h-100 reveal" style="--d:.1s">
+                            <div class="card-body p-4">
+                                <h3 class="block-title"><i class="bi bi-shield-fill-check section-icon"></i>{{ texts.index_rules_title|default:"Три правила, которые закрывают большинство рисков" }}</h3>
+                                <ul class="rule-list">
+                                    {% for rule in security_rules %}
+                                        <li class="rule-item">
+                                            <span class="rule-num">{{ rule.order|stringformat:"02d" }}</span>
+                                            <div>
+                                                <strong>{{ rule.title }}</strong>
+                                                <p class="text-muted small mb-0">{{ rule.description }}</p>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
+<!-- ================= 4. ВОЗМОЖНОСТИ ================= -->
+        <section class="mb-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card feature-card reveal">
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="tile-icon is-success"><i class="bi bi-list-check"></i></div>
+                            <h3 class="card-title mt-3">{{ texts.index_feature1_title|default:"Интерактивные чек-листы" }}</h3>
+                            <p class="text-muted mb-4">{{ texts.index_feature1_text|default:"Пошаговая проверка настроек приватности и безопасности ваших аккаунтов с автосохранением прогресса." }}</p>
+                            <a href="{% url 'platforms' %}" class="btn btn-success mt-auto align-self-start">{{ texts.index_feature1_btn|default:"Начать проверку" }}<i class="bi bi-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card feature-card reveal" style="--d:.06s">
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="tile-icon"><i class="bi bi-patch-question"></i></div>
+                            <h3 class="card-title mt-3">{{ texts.index_feature2_title|default:"Проверка знаний" }}</h3>
+                            <p class="text-muted mb-4">{{ texts.index_feature2_text|default:"Пройдите тест из {count} вопросов и узнайте свой уровень цифровой грамотности прямо сейчас."|fill:questions_count }}</p>
+                            <a href="{% url 'test' %}" class="btn btn-primary mt-auto align-self-start">{{ texts.index_feature2_btn|default:"Пройти тест" }}<i class="bi bi-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/index.js' %}?v=3"></script>
+{% endblock %}

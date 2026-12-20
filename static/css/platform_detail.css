@@ -1,0 +1,206 @@
+/* ============================================
+   ID-Защита — Страница платформы (platform_detail.css)
+   Интерактивный чек-лист: пункты, отметки,
+   путь к настройке, шаги, скриншоты.
+   Общие компоненты — в common.css.
+   ============================================ */
+
+/* ---------- Head ---------- */
+.head-sub {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.eyebrow-logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* ---------- Checklist ---------- */
+.cl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cl-item {
+  display: flex;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-2);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.cl-item.is-done {
+  border-left-color: var(--success);
+  background: linear-gradient(90deg, var(--success-soft) 0%, var(--surface) 42%);
+}
+
+/* ---------- Checkbox ---------- */
+.cl-check {
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  margin-top: 2px;
+}
+
+.cl-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.cl-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 2px solid var(--line-2);
+  background: var(--surface);
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all .18s ease;
+}
+
+.cl-check:hover .cl-box {
+  border-color: var(--success);
+}
+
+.cl-input:checked + .cl-box {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.cl-input:focus-visible + .cl-box {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Body ---------- */
+.cl-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cl-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.cl-num {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.cl-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.cl-item.is-done .cl-title {
+  color: var(--success-dark);
+}
+
+.cl-desc {
+  font-size: .88rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+.cl-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: .82rem;
+  color: var(--text);
+  margin-bottom: 12px;
+  max-width: 100%;
+}
+
+.cl-path i {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.cl-path span {
+  overflow-wrap: anywhere;
+}
+
+.cl-steps {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+.cl-steps li {
+  margin-bottom: 4px;
+}
+
+.cl-steps li::marker {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ---------- Screenshot ---------- */
+.cl-shot {
+  margin: 0;
+}
+
+.cl-shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.cl-shot figcaption {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* ---------- Bottom nav ---------- */
+.cl-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .cl-item {
+    padding: 16px;
+    gap: 12px;
+  }
+  .cl-nav {
+    flex-direction: column;
+  }
+  .cl-nav .btn {
+    justify-content: center;
+  }
+}
