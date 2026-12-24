@@ -11,7 +11,16 @@ def index(request):
     questions_count = Question.objects.filter(is_active=True).count()
 
     recommendations = Recommendation.objects.filter(is_active=True).order_by('order')
-    infographic_stages = InfographicStage.objects.all().order_by('order')
+    stage_icons = {
+        1: 'bi-eye',
+        2: 'bi-link-45deg',
+        3: 'bi-box-arrow-in-right',
+        4: 'bi-lock-fill',
+    }
+    infographic_stages = [
+        {'stage': s, 'icon': stage_icons.get(s.order, 'bi-arrow-right-circle')}
+        for s in InfographicStage.objects.all().order_by('order')
+    ]
     security_rules = SecurityRule.objects.all().order_by('order')
 
     return render(request, 'index.html', {

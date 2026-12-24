@@ -6,7 +6,7 @@
 {% block nav_index %}active{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/index.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/index.css' %}?v=7">
 {% endblock %}
 
 {% block content %}
@@ -63,42 +63,35 @@
                 <div class="section-head reveal">
                     <h2><i class="bi bi-diagram-3 section-icon"></i>{{ texts.index_infographic_title|default:"Как уводят аккаунт" }}</h2>
                 </div>
-                <div class="row g-4">
-                    <div class="col-lg-8">
-                        <div class="card h-100 reveal" style="--d:.05s">
-                            <div class="card-body p-4">
-                                <h3 class="block-title"><i class="bi bi-list-ol section-icon"></i>{{ texts.index_infographic_block_title|default:"Четыре стадии и что делать на каждой" }}</h3>
-                                <div class="step-chain">
-                                    {% for stage in infographic_stages %}
-                                        <div class="step-item">
-                                            <span class="step-num">{{ stage.order }}</span>
-                                            <h4 class="step-title">{{ stage.title }}</h4>
-                                            <p class="step-text">{{ stage.description }}</p>
-                                            <p class="step-fix"><i class="bi bi-check-circle-fill"></i> {{ stage.countermeasure }}</p>
-                                        </div>
-                                    {% endfor %}
-                                </div>
-                                <p class="text-muted small mt-4 mb-0">{{ texts.index_infographic_note|default:"Материал носит просветительский характер: описаны признаки атак и меры защиты." }}</p>
+                <h3 class="block-title reveal"><i class="bi bi-list-ol section-icon"></i>{{ texts.index_infographic_block_title|default:"Четыре стадии и что делать на каждой" }}</h3>
+                <div class="attack-flow">
+                    {% for entry in infographic_stages %}
+                        <article class="flow-card flow-{{ entry.stage.order }} reveal" style="--d:.{{ forloop.counter0 }}s">
+                            <div class="flow-head">
+                                <span class="flow-ico"><i class="bi {{ entry.icon }}"></i></span>
+                                <span class="flow-num">{{ entry.stage.order|stringformat:"02d" }}</span>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="card h-100 reveal" style="--d:.1s">
-                            <div class="card-body p-4">
-                                <h3 class="block-title"><i class="bi bi-shield-fill-check section-icon"></i>{{ texts.index_rules_title|default:"Три правила, которые закрывают большинство рисков" }}</h3>
-                                <ul class="rule-list">
-                                    {% for rule in security_rules %}
-                                        <li class="rule-item">
-                                            <span class="rule-num">{{ rule.order|stringformat:"02d" }}</span>
-                                            <div>
-                                                <strong>{{ rule.title }}</strong>
-                                                <p class="text-muted small mb-0">{{ rule.description }}</p>
-                                            </div>
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                        </div>
+                            <h4 class="flow-title">{{ entry.stage.title }}</h4>
+                            <p class="flow-text">{{ entry.stage.description }}</p>
+                            <p class="flow-fix"><i class="bi bi-shield-check"></i><span>{{ entry.stage.countermeasure }}</span></p>
+                        </article>
+                    {% endfor %}
+                </div>
+                <p class="text-muted small mt-3 mb-4 reveal">{{ texts.index_infographic_note|default:"Материал носит просветительский характер: описаны признаки атак и меры защиты." }}</p>
+                <div class="card rules-band reveal" style="--d:.08s">
+                    <div class="card-body p-4">
+                        <h3 class="block-title"><i class="bi bi-shield-fill-check section-icon"></i>{{ texts.index_rules_title|default:"Три правила, которые закрывают большинство рисков" }}</h3>
+                        <ul class="rule-list">
+                            {% for rule in security_rules %}
+                                <li class="rule-item">
+                                    <span class="rule-num">{{ rule.order|stringformat:"02d" }}</span>
+                                    <div>
+                                        <strong>{{ rule.title }}</strong>
+                                        <p class="text-muted small mb-0">{{ rule.description }}</p>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
                     </div>
                 </div>
             </section>
