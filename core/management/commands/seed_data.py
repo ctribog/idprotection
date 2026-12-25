@@ -73,21 +73,21 @@ PLATFORM_LOGOS = {
 }
 
 ITEM_SCREENSHOTS = {
-    ('vk', 2): 'screens/2026/12/vk-2.png',
-    ('vk', 5): 'screens/2026/12/vk-5.png',
-    ('vk', 6): 'screens/2026/12/vk-6.png',
-    ('vk', 7): 'screens/2026/12/vk-7.png',
-    ('telegram', 1): 'screens/2026/12/telegram-1.jpg',
-    ('telegram', 3): 'screens/2026/12/telegram-3.jpg',
-    ('telegram', 7): 'screens/2026/12/telegram-7.png',
-    ('youtube', 2): 'screens/2026/12/youtube-2.png',
-    ('youtube', 5): 'screens/2026/12/youtube-5.png',
-    ('youtube', 6): 'screens/2026/12/youtube-6.png',
-    ('dzen', 5): 'screens/2026/12/dzen-5.jpg',
-    ('github', 1): 'screens/2026/12/github-1.png',
-    ('github', 6): 'screens/2026/12/github-6.png',
-    ('tiktok', 2): 'screens/2026/12/tiktok-2.png',
-    ('tiktok', 3): 'screens/2026/12/tiktok-3.png',
+    ('vk', 2): ('screens/2026/12/vk-2.png', 'VK ID → Безопасность: двухфакторная аутентификация включена'),
+    ('vk', 5): ('screens/2026/12/vk-5.png', 'VK ID → Устройства и действия: список активных сеансов'),
+    ('vk', 6): ('screens/2026/12/vk-6.png', 'VK ID → Сервисы и сайты: подключённые приложения'),
+    ('vk', 7): ('screens/2026/12/vk-7.png', 'VK ID → Приватность: кто видит данные профиля'),
+    ('telegram', 1): ('screens/2026/12/telegram-1.jpg', 'Telegram → Конфиденциальность: облачный пароль'),
+    ('telegram', 3): ('screens/2026/12/telegram-3.jpg', 'Telegram → Устройства: активные сеансы'),
+    ('telegram', 7): ('screens/2026/12/telegram-7.png', 'Telegram → Конфиденциальность: номер телефона скрыт'),
+    ('youtube', 2): ('screens/2026/12/youtube-2.png', 'Google-аккаунт → Безопасность: двухэтапная аутентификация включена'),
+    ('youtube', 5): ('screens/2026/12/youtube-5.png', 'Google-аккаунт → Ваши устройства: управление сеансами'),
+    ('youtube', 6): ('screens/2026/12/youtube-6.png', 'Google-аккаунт → Связанные приложения: сторонние доступы'),
+    ('dzen', 5): ('screens/2026/12/dzen-5.jpg', 'Дзен Студия: настройки канала и доступы'),
+    ('github', 1): ('screens/2026/12/github-1.png', 'GitHub → Password and authentication: 2FA настроена'),
+    ('github', 6): ('screens/2026/12/github-6.png', 'GitHub → Applications: установленные и авторизованные приложения'),
+    ('tiktok', 2): ('screens/2026/12/tiktok-2.png', 'TikTok → Безопасность и разрешения: двухэтапная верификация включена'),
+    ('tiktok', 3): ('screens/2026/12/tiktok-3.png', 'TikTok → Конфиденциальность: видимость статуса активности'),
 }
 
 
@@ -272,9 +272,11 @@ class Command(BaseCommand):
         # ========== ПРИВЯЗКА ЛОГОТИПОВ И СКРИНШОТОВ ==========
         for slug, name in PLATFORM_LOGOS.items():
             Platform.objects.filter(slug=slug).update(logo=name)
-        for (slug, order), name in ITEM_SCREENSHOTS.items():
-            ChecklistItem.objects.filter(platform__slug=slug, order=order).update(screenshot=name)
-        self.stdout.write(f'  ✓ Логотипы: {len(PLATFORM_LOGOS)}, скриншоты: {len(ITEM_SCREENSHOTS)}')
+        for (slug, order), (name, caption) in ITEM_SCREENSHOTS.items():
+            ChecklistItem.objects.filter(platform__slug=slug, order=order).update(
+                screenshot=name, screenshot_caption=caption,
+            )
+        self.stdout.write(f'  ✓ Логотипы: {len(PLATFORM_LOGOS)}, скриншоты с подписями: {len(ITEM_SCREENSHOTS)}')
 
         # ========== ВОПРОСЫ ТЕСТА ==========
         questions_data = [
