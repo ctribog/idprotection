@@ -27,9 +27,9 @@
                     </button>
                     <div class="collapse navbar-collapse" id="mainMenu">
                         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-                            <li class="nav-item"><a class="nav-link {% block nav_index %}{% endblock %}" href="{% url 'index' %}">{{ texts.common_nav_index|default:"Главная" }}</a></li>
+                            <li class="nav-item"><a class="nav-link {% block nav_index %}{% endblock %}" data-sec="top" href="{% url 'index' %}">{{ texts.common_nav_index|default:"Главная" }}</a></li>
                             <li class="nav-item"><a class="nav-link {% block nav_platforms %}{% endblock %}" href="{% url 'platforms' %}">{{ texts.common_nav_platforms|default:"Платформы" }}</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#infographic">{{ texts.common_nav_infographic|default:"Инфографика" }}</a></li>
+                            <li class="nav-item"><a class="nav-link" data-sec="infographic" href="{% url 'index' %}#infographic">{{ texts.common_nav_infographic|default:"Инфографика" }}</a></li>
                             <li class="nav-item"><a class="nav-link" href="{% url 'threats' %}">{{ texts.common_nav_threats|default:"Угрозы" }}</a></li>
                             <li class="nav-item"><a class="nav-link" href="{% url 'instruction' %}">{{ texts.common_nav_instruction|default:"Инструкция" }}</a></li>
                             <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">{{ texts.common_nav_about|default:"О проекте" }}</a></li>

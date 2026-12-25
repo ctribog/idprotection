@@ -32,7 +32,7 @@ venv\Scripts\activate            # Windows
 pip install -r requirements.txt
 
 python manage.py migrate
-python manage.py seed_data       # контент: платформы, чек-листы, вопросы, угрозы
+python manage.py seed_data       # контент: платформы, чек-листы, вопросы, угрозы, логотипы и скриншоты
 python manage.py seed_texts      # редактируемые тексты интерфейса
 python manage.py createsuperuser # вход в админку
 python manage.py runserver
@@ -41,6 +41,7 @@ python manage.py runserver
 Сайт: http://127.0.0.1:8000/ · Админка: http://127.0.0.1:8000/admin/
 
 > `seed_data` пересоздаёт контент (удаляет старый). `seed_texts` безопасен при повторном запуске — существующие тексты не затирает.
+> Привязки логотипов и скриншотов к пунктам чек-листов заданы в `seed_data` (таблицы `PLATFORM_LOGOS` и `ITEM_SCREENSHOTS`): сами файлы лежат в `media/` репозитория, поэтому чистая установка восстанавливает сайт вместе с картинками.
 
 ## Управление контентом
 
